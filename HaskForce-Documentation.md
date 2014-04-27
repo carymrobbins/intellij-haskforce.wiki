@@ -28,17 +28,41 @@ IDE versus Compilers
 
 Compilers take a well-defined input and transform to a well-defined output. The IDE is more of a grey area since input should be treated liberally and the user should get feedback on the parts that don't make sense. The typical scenario for working programmers is probably that they start out with a well-defined and working program and then change it to something that does not parse/type check for a while and then gradually work their way back to a well-defined program with the new functionality incorporated. The exception to this scenario is when there is a refactoring tool that does all the changes in one quick swoop and the program effectively works in every time instant. 
 
-Gathered Implementation Notes
+IntelliJ's Relation to the Lexer, Parser, and Annotators
 ----
 
-(Cut and pasted verbatim from tickets. To be updated.)
+There are three levels of syntax and error highlighting in IntelliJ (http://confluence.jetbrains.com/display/IDEADEV/Developing+Custom+Language+Plugins+for+IntelliJ+IDEA, under "Syntax Highlighting and Error Highlighting"), one from the lexer, one from the parser and one from a slow annotator. 
 
-- I'm hazy on the importance of the lexer/parser distinction for IntelliJ, and whether Grammar-Kit will automatically extract a lexer that is good for IntelliJ's purposes. The parser of the Erlang plugin (http://ignatov.github.io/intellij-erlang/, https://github.com/ignatov/intellij-erlang/blob/master/grammars/erlang.bnf) seems to have a pretty different structure from ours.
+Syntax highlighting with the lexer happens in the first pass. The scope of syntax highlighting is limited: it's the colours you get for imports/keywords/constructors. The lexer needs to keep going even when input is bad, typically returning BAD_CHARACTER (look near the bottom in the generated _HaskellLexer.flex). The lexer must return everything, including spaces, comments, and other things that a traditional lexer typically drops quietly. 
 
-- There are three levels of syntax and error highlighting in IntelliJ (http://confluence.jetbrains.com/display/IDEADEV/Developing+Custom+Language+Plugins+for+IntelliJ+IDEA, under "Syntax Highlighting and Error Highlighting"), one from the lexer, one from the parser and one from a (slow) annotator. My interpretation is that the lexer is the primary guide for syntax highlighting, with later refinements/improvements arriving from the parser and annotation stages. Without context information it is hard to rule out illegal character sequences in Haskell programs since almost any sequence of characters is legal in most parts of a Haskell program, and on a more pragmatic level it is common to use weird symbols for combinators. 
+The red marks on lines that had unexpected content is put there by a second pass with the parser. If you write the following in a file:
+```Haskell
+module Hello where
+module HelloAgain where
+main = print "Hello, World!"
+```
+there will be a red mark to the left side on the second line since the module is already declared on the first line. The rest of the module will be syntax highlighted just fine despite the parse error though since that's the job of the lexer.
 
-- We should get robustness of syntax highlighting on faulty programs for free since there isn't much the lexer can rule out without context information. The price to pay for the simplicity of syntax highlighting is probably in terms of implementation complexity if we want a more advanced one. 
+Annotators allow us to do type-based things, for example
 
-- There is a nifty "debug" feature described in the Grammar-kit tutorial (https://github.com/JetBrains/Grammar-Kit/blob/master/TUTORIAL.md) that lets you try the grammar and inspect the psi-nodes without having to compile anything.
+Our Lexer/Parser-implementation with Grammar-Kit
+---
 
-- Grammar-kit does not like lexer state (https://github.com/JetBrains/Grammar-Kit/issues/15).
+We use Grammar-kit to define the language grammar in Haskell.bnf and then generate both a lexer and a parser from that. Grammar-kit does not like lexer state (https://github.com/JetBrains/Grammar-Kit/issues/15) so don't try to be too smart when it comes to the lexer. Define keywords as their own tokens. Be generous in accepting things: define string literals as something starting and ending with a double quote, and anything that isn't an unquoted quote in between. This means the user will get syntax highlighting for invalid programs which is precisely what we want.
+
+The parser is essentially generated from everything that is not declared as a token in Haskell.bnf. 
+
+The parser of the Erlang plugin (http://ignatov.github.io/intellij-erlang/, https://github.com/ignatov/intellij-erlang/blob/master/grammars/erlang.bnf) might serve as a partial guide, but it's a bad starting point since it uses many of the bells and whistles provided by Grammar-kit.
+
+There is a "debug" feature described in the Grammar-kit tutorial (https://github.com/JetBrains/Grammar-Kit/blob/master/TUTORIAL.md) that lets you try the grammar and inspect the psi-nodes without having to compile anything. It's not perfect, but it's a good tool to start with if you're making changes.
+
+Open issues:
+
+- How do we handle new extensions without smattering the file with red underlines? Can the parser recover automatically? Is there a possible fallback mode?
+
+Testing
+---
+
+The parser has some tests in the test suite that will react to structural changes. Breaking the lexer and still passing the test suite is not much of an accomplishment, but the lexer should not need to be changed very often, and when it is changed it's feasible to look at the diff of the generated _HaskellLexer.flex.
+ 
+

@@ -65,4 +65,9 @@ Testing
 
 The parser has some tests in the test suite that will react to structural changes. Breaking the lexer and still passing the test suite is not much of an accomplishment, but the lexer should not need to be changed very often, and when it is changed it's feasible to look at the diff of the generated _HaskellLexer.flex.
  
+Build Issues
+---
 
+-- Failed to download 'https://github.com/JetBrains/intellij-community/raw/master/tools/lexer/jflex-1.4/lib/JFlex.jar': handshake alert: unrecognized_name
+
+Add `-Djsse.enableSNIExtension=false` to your `idea.vmoptions` or `idea.exe.vmoptions` file in the IntelliJ directory.

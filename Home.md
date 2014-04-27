@@ -1,1 +1,1 @@
-Welcome to the intellij-haskforce wiki!
+All content is currently in https://github.com/carymrobbins/intellij-haskforce/wiki/HaskForce-Documentation.

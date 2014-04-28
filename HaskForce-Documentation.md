@@ -62,3 +62,7 @@ Build Issues
 -- Failed to download 'https://github.com/JetBrains/intellij-community/raw/master/tools/lexer/jflex-1.4/lib/JFlex.jar': handshake alert: unrecognized_name
 
 Add `-Djsse.enableSNIExtension=false` to your `idea.vmoptions` or `idea.exe.vmoptions` file in the IntelliJ directory.
+
+-- Grammar-Kit does not update the flex file/Grammar-kit generates a 0 byte flex file. 
+
+Workaround: restart IntelliJ and generate the flex file right away.

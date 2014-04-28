@@ -52,6 +52,8 @@ We use Grammar-kit to define the language grammar in Haskell.bnf and then genera
 
 The parser is essentially generated from everything that is not declared as a token in Haskell.bnf. 
 
+Case sensitive languages need to override a method `isCaseSensitive()` so that it returns true in their Language class implementation.
+
 The parser of the Erlang plugin (http://ignatov.github.io/intellij-erlang/, https://github.com/ignatov/intellij-erlang/blob/master/grammars/erlang.bnf) might serve as a partial guide, but it's a bad starting point since it uses many of the bells and whistles provided by Grammar-kit.
 
 There is a "debug" feature described in the Grammar-kit tutorial (https://github.com/JetBrains/Grammar-Kit/blob/master/TUTORIAL.md) that lets you try the grammar and inspect the psi-nodes without having to compile anything. It's not perfect, but it's a good tool to start with if you're making changes.

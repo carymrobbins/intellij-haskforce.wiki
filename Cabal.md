@@ -1,0 +1,8 @@
+No need for a lot of frills for cabal editing in the beginning given that the cabal file is edited once in a blue moon. Cabal is the standard way of building Haskell projects though so solid support for that is necessary. 
+Additionally I (@pjonsson) have a non-standard complex setup and it would be swell if that could be supported.
+
+Requirements
+---
+
+1. Building of one IntelliJ project corresponding to one Haskell project (with single cabal file) should work out of the box.
+1. Building of one IntelliJ project that contains several Haskell projects that depend on each other should be possible.

@@ -32,7 +32,7 @@ main = print "Hello, World!"
 ```
 there will be a red mark to the left side on the second line since the module is already declared on the first line. The rest of the module will be syntax highlighted just fine despite the parse error though since that's the job of the lexer.
 
-Annotators allow us to do type-based things, for example
+Annotators run as a third pass and allow us to change the information or annotate extra information no psi nodes. We have an annotator in HaskellAnnotator that creates text attributes to enforce highlighting, making String00002.hs and String00003.hs work. More information about annotators here: https://theantlrguy.atlassian.net/wiki/display/~admin/Intellij+plugin+development+notes#Intellijplugindevelopmentnotes-Annotators
 
 Our Lexer/Parser-implementation with Grammar-Kit
 ---

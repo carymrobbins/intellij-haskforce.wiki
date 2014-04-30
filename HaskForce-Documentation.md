@@ -56,7 +56,7 @@ Testing
 
 The parser has some tests in the test suite that will react to structural changes. Breaking the lexer and still passing the test suite is not much of an accomplishment, but the lexer should not need to be changed very often, and when it is changed it's feasible to look at the diff of the generated _HaskellLexer.flex.
  
-Build Issues
+IntelliJ Issues
 ---
 
 -- Failed to download 'https://github.com/JetBrains/intellij-community/raw/master/tools/lexer/jflex-1.4/lib/JFlex.jar': handshake alert: unrecognized_name
@@ -66,3 +66,11 @@ Add `-Djsse.enableSNIExtension=false` to your `idea.vmoptions` or `idea.exe.vmop
 -- Grammar-Kit does not update the flex file/Grammar-kit generates a 0 byte flex file. 
 
 Workaround: restart IntelliJ and generate the flex file right away.
+
+-- Help! All my top level menus except **IntelliJ IDEA** disappeared!
+
+Switch to another desktop and select some application there (Safari works for me). Switch back to the IntelliJ desktop. If that does not work you can try to change to having a Java file active for editing while doing the switching.
+
+-- Help! My file-tree view in the project panel got stuck!
+
+Restart IntelliJ. 

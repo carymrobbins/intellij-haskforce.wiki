@@ -22,7 +22,7 @@ IntelliJ's Relation to the Lexer, Parser, and Annotators
 
 There are three levels of syntax and error highlighting in IntelliJ (http://confluence.jetbrains.com/display/IDEADEV/Developing+Custom+Language+Plugins+for+IntelliJ+IDEA, under "Syntax Highlighting and Error Highlighting"), one from the lexer, one from the parser and one from a slow annotator. 
 
-Syntax highlighting with the lexer happens in the first pass. The scope of syntax highlighting is limited: it's the colours you get for imports/keywords/constructors. The lexer needs to keep going even when input is bad, typically returning BAD_CHARACTER (look near the bottom in the generated _HaskellLexer.flex). The lexer must return everything, including spaces, comments, and other things that a traditional lexer typically drops quietly. 
+Syntax highlighting with the lexer happens in the first pass. The scope of syntax highlighting is limited: it's the colours you get for imports/keywords/constructors. The lexer needs to keep going even when input is bad, typically returning BAD_CHARACTER. The lexer must return everything, including spaces, comments, and other things that a traditional lexer typically drops quietly. 
 
 The red marks on lines that had unexpected content is put there by a second pass with the parser. If you write the following in a file:
 ```Haskell
@@ -32,12 +32,12 @@ main = print "Hello, World!"
 ```
 there will be a red mark to the left side on the second line since the module is already declared on the first line. The rest of the module will be syntax highlighted just fine despite the parse error though since that's the job of the lexer.
 
-Annotators run as a third pass and allow us to change the information or annotate extra information no psi nodes. We have an annotator in HaskellAnnotator that creates text attributes to enforce highlighting, making String00002.hs and String00003.hs work. More information about annotators here: https://theantlrguy.atlassian.net/wiki/display/~admin/Intellij+plugin+development+notes#Intellijplugindevelopmentnotes-Annotators
+Annotators run as a third pass and allow us to change the information or annotate extra information no psi nodes. We have an annotator in HaskellAnnotator that creates text attributes to enforce highlighting, but that might be unnecessary with the handwritten lexer. More information about annotators here: https://theantlrguy.atlassian.net/wiki/display/~admin/Intellij+plugin+development+notes#Intellijplugindevelopmentnotes-Annotators
 
 Our Lexer/Parser-implementation with Grammar-Kit
 ---
 
-We use Grammar-kit to define the language grammar in Haskell.bnf and then generate both a lexer and a parser from that. Grammar-kit does not like lexer state (https://github.com/JetBrains/Grammar-Kit/issues/15) so don't try to be too smart when it comes to the lexer. Define keywords as their own tokens. Be generous in accepting things: define string literals as something starting and ending with a double quote, and anything that isn't an unquoted quote in between. This means the user will get syntax highlighting for invalid programs which is precisely what we want.
+We use Grammar-kit to define the language grammar in Haskell.bnf and then generate a parser from that.  Define keywords as their own tokens. Be generous in accepting things: define string literals as something starting and ending with a double quote, and anything that isn't an unquoted quote in between. This means the user will get syntax highlighting for invalid programs which is precisely what we want.
 
 The parser is essentially generated from everything that is not declared as a token in Haskell.bnf. 
 
@@ -54,7 +54,7 @@ Open issues:
 Testing
 ---
 
-The parser has some tests in the test suite that will react to structural changes. Breaking the lexer and still passing the test suite is not much of an accomplishment, but the lexer should not need to be changed very often, and when it is changed it's feasible to look at the diff of the generated _HaskellLexer.flex.
+The lexer and parser has some tests in the test suite that will react to changes. 
  
 IntelliJ Issues
 ---
@@ -63,7 +63,9 @@ IntelliJ Issues
 
 Add `-Djsse.enableSNIExtension=false` to your `idea.vmoptions` or `idea.exe.vmoptions` file in the IntelliJ directory.
 
--- Grammar-Kit does not update the flex file/Grammar-kit generates a 0 byte flex file. 
+-- [Deprecated] Grammar-Kit does not update the flex file/Grammar-kit generates a 0 byte flex file. 
+
+We do not use Grammar-Kit for generating the lexer any longer, but keeping the information here for reference. 
 
 Workaround: restart IntelliJ and generate the flex file right away.
 

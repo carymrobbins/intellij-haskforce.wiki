@@ -73,4 +73,4 @@ Switch to another desktop and select some application there (Safari works for me
 
 -- Help! My file-tree view in the project panel got stuck!
 
-Restart IntelliJ. 
+Update to the latest Java 7 SDK. Temporary workaround: restart IntelliJ. 

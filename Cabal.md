@@ -6,3 +6,8 @@ Requirements
 
 1. Building of one IntelliJ project corresponding to one Haskell project (with single cabal file) should work out of the box.
 1. Building of one IntelliJ project that contains several Haskell projects that depend on each other should be possible.
+
+Solutions
+---
+
+Cabal 1.18 which provides sandboxes. The second use case can be solved by making a sandbox in the directory that nobody else is depending on and `cabal sandbox add-source` on the other modules there.

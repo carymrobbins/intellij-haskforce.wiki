@@ -11,3 +11,5 @@ Solutions
 ---
 
 Cabal 1.18 which provides sandboxes. The second use case can be solved by making a sandbox in the directory that nobody else is depending on and `cabal sandbox add-source` on the other modules there.
+
+Good introduction here: http://coldwa.st/e/blog/2013-08-20-Cabal-sandbox.html

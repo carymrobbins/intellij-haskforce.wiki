@@ -7,6 +7,10 @@ Design Notes
 
 The external build server is responsible for calling `cabal` or building things through the GHC-API directly. The configuration of the compiler still resides in the main plugin. The points mentioned in [Cabal](https://github.com/carymrobbins/intellij-haskforce/wiki/Cabal) are still relevant, they just move to a different part of the source code.
 
+IntelliJ 13 defaults to using external builds and there is no way to turn it off.
+
+The external build server lives in `jps-plugin` in the source tree. 
+
 
 Links
 --

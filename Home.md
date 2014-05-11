@@ -9,4 +9,4 @@ The goal for this project is to be a practical tool for Haskell development. GHC
 
 - The IDE should work for real code, including code written with new GHC extensions.
 
-Developer content is currently in https://github.com/carymrobbins/intellij-haskforce/wiki/HaskForce-Documentation.
+The wiki mainly contains developer information. Navigate by clicking on the page titles to the right.

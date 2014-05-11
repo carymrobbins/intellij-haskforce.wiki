@@ -11,6 +11,7 @@ IntelliJ 13 defaults to using external builds and there is no way to turn it off
 
 The external build server lives in `jps-plugin` in the source tree. 
 
+The only way to communicate project settings between the IDE and the build server is through serialization to disk. The Erlang-plugin has solved this issue. The gist of it is that there needs to be another directory `jps-shared` that contains tons of stupid boilerplate for automatic serialization of a couple of boolean values and a few strings. Both the plugin and the jps-plugin depend on the jps-shared data.
 
 Links
 --

@@ -34,7 +34,7 @@ there will be a red mark to the left side on the second line since the module is
 
 Annotators run as a third pass and allow us to change the information or annotate extra information no psi nodes. We have an annotator in HaskellAnnotator that creates text attributes to enforce highlighting, but that might be unnecessary with the handwritten lexer. More information about annotators here: https://theantlrguy.atlassian.net/wiki/display/~admin/Intellij+plugin+development+notes#Intellijplugindevelopmentnotes-Annotators
 
-Our Lexer/Parser-implementation with Grammar-Kit
+Our Parser-implementation with Grammar-Kit
 ---
 
 We use Grammar-kit to define the language grammar in Haskell.bnf and then generate a parser from that.  Define keywords as their own tokens. Be generous in accepting things: define string literals as something starting and ending with a double quote, and anything that isn't an unquoted quote in between. This means the user will get syntax highlighting for invalid programs which is precisely what we want.

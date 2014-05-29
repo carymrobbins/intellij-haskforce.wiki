@@ -1,0 +1,2 @@
+## Java JDK 1.6
+IntelliJ IDEA [runs on JDK 1.6](http://devnet.jetbrains.com/thread/443556).  Compiling the plugin with features from 1.7 (or newer) will cause `Unsupported major.minor version` errors for most users.

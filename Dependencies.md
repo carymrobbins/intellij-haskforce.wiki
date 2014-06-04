@@ -1,2 +1,2 @@
 ## Java JDK 1.6
-IntelliJ IDEA [runs on JDK 1.6](http://devnet.jetbrains.com/thread/443556).  Compiling the plugin with features from 1.7 (or newer) will cause `Unsupported major.minor version` errors for most users.
+IntelliJ IDEA [runs on JDK 1.6](http://devnet.jetbrains.com/thread/443556) on Mac OS X.  Compiling the plugin with 1.7 (or newer) will cause `Unsupported major.minor version` errors for most users.  It is recommended to compile with JDK 1.6.  If you are using Mac, you can go to https://developer.apple.com/downloads/, search for "java", then download the most recent package.

@@ -37,7 +37,7 @@ Annotators run as a third pass and allow us to change the information or annotat
 Our Parser-implementation with Grammar-Kit
 ---
 
-**Note: we are currently working on a new parser which will obsolete this.**
+**Note: we are currently working on a new parser which will obsolete this.** *See [HaskellParser2](https://github.com/carymrobbins/intellij-haskforce/wiki/HaskellParser2) for details.*
 
 We use Grammar-kit to define the language grammar in Haskell.bnf and then generate a parser from that.  Define keywords as their own tokens. Be generous in accepting things: define string literals as something starting and ending with a double quote, and anything that isn't an unquoted quote in between. This means the user will get syntax highlighting for invalid programs which is precisely what we want.
 

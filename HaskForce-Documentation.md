@@ -61,6 +61,10 @@ The lexer and parser has some tests in the test suite that will react to changes
 IntelliJ Issues
 ---
 
+-- (OSX) Help! I have 2Gb of memory assigned to IntelliJ and I still run out of memory on HaskellParser2.java.
+
+Use Java 1.6 for running IntelliJ.
+
 -- Failed to download 'https://github.com/JetBrains/intellij-community/raw/master/tools/lexer/jflex-1.4/lib/JFlex.jar': handshake alert: unrecognized_name
 
 Add `-Djsse.enableSNIExtension=false` to your `idea.vmoptions` or `idea.exe.vmoptions` file in the IntelliJ directory.
@@ -73,10 +77,10 @@ Workaround: restart IntelliJ and generate the flex file right away.
 
 -- Help! All my top level menus except **IntelliJ IDEA** disappeared!
 
-Update to the latest Java 7 SDK.
+Update to the latest Java 6 SDK.
 
 Temporary workaround: switch to another desktop and select some application there (Safari works for me). Switch back to the IntelliJ desktop. If that does not work you can try to change to having a Java file active for editing while doing the switching.
 
 -- Help! My file-tree view in the project panel got stuck!
 
-Update to the latest Java 7 SDK. Temporary workaround: restart IntelliJ. 
+Update to the latest Java 6 SDK. Temporary workaround: restart IntelliJ. 

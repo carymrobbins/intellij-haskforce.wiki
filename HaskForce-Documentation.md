@@ -61,6 +61,10 @@ The lexer and parser has some tests in the test suite that will react to changes
 IntelliJ Issues
 ---
 
+-- Help! I get messages about local history corruption. 
+
+Try to invalidate your IntelliJ cache and restart. If that doesn't help, quit IntelliJ, rename  `~/Library/Caches/IdeaIC13` to `~/Library/Caches/IdeaIC13.old` and start IntelliJ again.
+
 -- (OSX) Help! I have 2Gb of memory assigned to IntelliJ and I still run out of memory on HaskellParser2.java.
 
 Use Java 1.6 for running IntelliJ.

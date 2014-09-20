@@ -3,7 +3,7 @@ IntelliJ IDEA [runs on JDK 1.6](http://devnet.jetbrains.com/thread/443556) on Ma
 
 **Note:** You can get around this restriction by forcing the JVM version from the Info.plist file.
 
-To force running under JDK 1.7 edit **/Applications/\<Product\>.app/Contents/Info.plist** file, change **JVMVersion** from **1.6\*** to **1.7\*** :
+To force running under JDK 1.7, edit the **/Applications/\<Product\>.app/Contents/Info.plist** file and change **JVMVersion** from **1.6\*** to **1.7\***
 
 ```xml
 <key>JVMVersion</key>

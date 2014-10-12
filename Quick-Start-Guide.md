@@ -1,6 +1,9 @@
 ## Installing the plugin
 
-To install the plugin, please see the [README](https://github.com/carymrobbins/intellij-haskforce/blob/master/README.md).
+To install the plugin, download the latest zip archive from the [releases page](https://github.com/carymrobbins/intellij-haskforce/releases) and install it from IntelliJ -
+* **Preferences > Plugins > Install plugin from disk**.
+
+Note that pre-releases are non-production builds.  If you encounter any issues please report them in our [issues tracker](https://github.com/carymrobbins/intellij-haskforce/issues).
 
 ## Creating a new project
 

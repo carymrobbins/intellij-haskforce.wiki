@@ -20,6 +20,30 @@ Create a new project and set the project location to the root of your existing p
 
 HaskForce can integrate with tools such as HLint and Stylish-Haskell.  These can be configured from **Project Preferences > Haskell Tools**.  The **Auto Find** button will attempt to find this executable for you.  These are configured on a per-project basis.  You can set the defaults for all projects using **File > Other Settings > Default Settings**.
 
+## Jump to Declaration
+
+Currently you can jump to the declaration of any function which has an explicit type signature.  Functions without type signatures, data/newtype declarations, etc. are not supported yet but should be soon.
+
+## Autocompletion
+
+HaskForce currently implements the following autocompletion features -
+
+* **Reference completion** - This completion is based on the references captured from the functions you have defined with explicit type signatures.  This works mostly in conjunction with the *Jump to Declaration* section above.
+
+* **GHC-Mod completion** - This completion is more complex and gets you many more features.  It does require you to set the paths to ghc-mod and optionally ghc-modi in your external tool settings.  With GHC-Mod you get completion of -
+    - Language extensions in `LANGUAGE` pragmas.
+    - GHC flags in `OPTIONS_GHC` pragmas.
+    - Module names in imports.
+
+* **GHC-Modi completion** - Same as above, except you get -
+    - Name import completion - `import Data.ByteString (rea->readFile)`
+    - Qualified name completion - `Data.ByteString.rea->readFile`
+    - Prelude and imported name completion - `foo = getL->getLine`
+
+## Error checking
+
+Error checking is supplied with ghc-mod or ghc-modi.  Error reporting turnaround time can be nearly 4 times faster with ghc-modi, so in most cases that is probably the best route.   Please note that the ghc-mod tools currently do not support multiple cabal components for a single project very well.  Solutions to this are actively being developed.  However, test suite components can be enabled simply by reconfiguring with tests enabled (this can be done via **Preferences > Compiler > Haskell Compiler > Enable Tests** and a rebuild or manually on the command line with `cabal configure --enable-tests`).
+
 ## Building your application
 
 In order to build your application you must be using a cabalized project.  If so, you can use **Build > Make Project**.

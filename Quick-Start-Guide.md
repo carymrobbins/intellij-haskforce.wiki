@@ -40,6 +40,8 @@ HaskForce currently implements the following autocompletion features -
     - Qualified name completion - `Data.ByteString.rea->readFile`
     - Prelude and imported name completion - `foo = getL->getLine`
 
+Note that retrieving completion information can be expensive so it is cached frequently.  If you find that your completion cache needs to be updated, you can use **Code > Haskell Completion Cache Reload**.  This is currently mapped to Ctrl+Shift+Space (Command+Shift+Space on OSX).
+
 ## Error checking
 
 Error checking is supplied with ghc-mod or ghc-modi.  Error reporting turnaround time can be nearly 4 times faster with ghc-modi, so in most cases that is probably the best route.   Please note that the ghc-mod tools currently do not support multiple cabal components for a single project very well.  Solutions to this are actively being developed.  However, test suite components can be enabled simply by reconfiguring with tests enabled (this can be done via **Preferences > Compiler > Haskell Compiler > Enable Tests** and a rebuild or manually on the command line with `cabal configure --enable-tests`).

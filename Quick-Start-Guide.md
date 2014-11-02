@@ -5,6 +5,10 @@ To install the plugin, download the latest zip archive from the [releases page](
 
 Note that pre-releases are non-production builds.  If you encounter any issues please report them in our [issues tracker](https://github.com/carymrobbins/intellij-haskforce/issues).
 
+## Dependencies
+
+HaskForce currently requires at least IntelliJ IDEA 13.1.5.  See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki for more info.
+
 ## Creating a new project
 
 1. Choose **New Project**, select the **Haskell** option, then click **Next**.

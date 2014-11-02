@@ -1,13 +1,13 @@
+## Dependencies
+
+HaskForce currently requires at least IntelliJ IDEA 13.1.5.  See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki for more info.
+
 ## Installing the plugin
 
 To install the plugin, download the latest zip archive from the [releases page](https://github.com/carymrobbins/intellij-haskforce/releases) and install it from IntelliJ -
 * **Preferences > Plugins > Install plugin from disk**.
 
 Note that pre-releases are non-production builds.  If you encounter any issues please report them in our [issues tracker](https://github.com/carymrobbins/intellij-haskforce/issues).
-
-## Dependencies
-
-HaskForce currently requires at least IntelliJ IDEA 13.1.5.  See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki for more info.
 
 ## Creating a new project
 

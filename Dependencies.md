@@ -1,14 +1,9 @@
 ## Java JDK 1.6
-IntelliJ IDEA [runs on JDK 1.6](http://devnet.jetbrains.com/thread/443556) on Mac OS X.  Compiling the plugin with 1.7 (or newer) will cause `Unsupported major.minor version` errors for most users.  It is recommended to compile with JDK 1.6.  If you are using Mac, you can go to https://developer.apple.com/downloads/, search for "java", then download the most recent package.
+You can run this plugin with higher versions of the Java, but we should always target 1.6.  This is because IntelliJ IDEA [runs on JDK 1.6](http://devnet.jetbrains.com/thread/443556) on Mac OS X.  Compiling the plugin with 1.7 (or newer) will cause `Unsupported major.minor version` errors for most users.  If you are using Mac, you can go to https://developer.apple.com/downloads/, search for "java", then download the most recent package.
 
 **Note:** You can get around this restriction by forcing the JVM version from the Info.plist file.
 
-To force running under JDK 1.7, edit the **/Applications/\<Product\>.app/Contents/Info.plist** file and change **JVMVersion** from **1.6\*** to **1.7\***
-
-```xml
-<key>JVMVersion</key>
-<string>1.7*</string>
-```
+To force running under JDK 1.7, edit the **/Applications/\<Product\>.app/Contents/Info.plist** file and change **JVMVersion** from **1.6\*** to **1.7\*** (or **1.8\*** if you have it).  Note that you might run into some [issues](https://github.com/carymrobbins/intellij-haskforce/wiki/HaskForce-Documentation#intellij-issues) if you do this.
 
 https://intellij-support.jetbrains.com/entries/23455956-Selecting-the-JDK-version-the-IDE-will-run-under
 

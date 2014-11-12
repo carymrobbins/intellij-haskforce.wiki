@@ -1,11 +1,22 @@
 ## Dependencies
 
-HaskForce currently requires at least IntelliJ IDEA 13.1.5.  See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki for more info.
+* **IntelliJ IDEA >= 13.1.5** - See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki to understand why.
+* **Cabal >= 1.18** - While the IDE will function without Cabal 1.18, you will not be able to use run configurations without it.
 
 ## Installing the plugin
 
-To install the plugin, download the latest zip archive from the [releases page](https://github.com/carymrobbins/intellij-haskforce/releases) and install it from IntelliJ -
+**Warning: You cannot use multiple Haskell plugins at the same time.  If you have installed a Haskell language plugin for IntelliJ be sure to uninstall it before installing this one.**
+
+You can install the plugin using the JetBrains plugin repository -
+
+* **Preferences > Plugins > Browse repositories > HaskForce**
+
+Alternatively, you can download the latest zip archive from the [releases page](https://github.com/carymrobbins/intellij-haskforce/releases) and install it from -
 * **Preferences > Plugins > Install plugin from disk**.
+
+
+
+
 
 Note that pre-releases are non-production builds.  If you encounter any issues please report them in our [issues tracker](https://github.com/carymrobbins/intellij-haskforce/issues).
 

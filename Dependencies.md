@@ -14,7 +14,3 @@ http://www.draconianoverlord.com/2014/04/01/jdk-compatibility.html
 ## IntelliJ 13.1.5 / IDEA IC-135.1289
 
 You should be running at least IntelliJ 13.1.5 (see [#70](https://github.com/carymrobbins/intellij-haskforce/issues/70)).  If you are building the plugin, your IntelliJ Platform Plugin SDK should be at least 135.1289.
-
-## Grammar Kit == 1.1.9 (Not 1.1.10)
-
-Grammar Kit 1.1.10 has a [bug](https://github.com/JetBrains/Grammar-Kit/issues/51) which fails to generate certain methods, so we need to use 1.1.9 until this is resolved.  You can grab this version of the plugin from the [Grammar Kit releases page](https://github.com/JetBrains/Grammar-Kit/releases).

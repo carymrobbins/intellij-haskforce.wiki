@@ -57,34 +57,40 @@ Testing
 ---
 
 The lexer and parser has some tests in the test suite that will react to changes. 
- 
+
+IntelliJ Documentation
+--- 
+
+* [Developing Custom Language Plugins for IntelliJ IDEA](https://confluence.jetbrains.com/display/IDEADEV/Developing+Custom+Language+Plugins+for+IntelliJ+IDEA)
+* [Plugin Development FAQ](https://confluence.jetbrains.com/display/IDEADEV/Plugin+Development+FAQ)
+
 IntelliJ Issues
 ---
 
--- Help! I get messages about local history corruption. 
+**Help! I get messages about local history corruption.**
 
 Try to invalidate your IntelliJ cache and restart. If that doesn't help, quit IntelliJ, rename  `~/Library/Caches/IdeaIC13` to `~/Library/Caches/IdeaIC13.old` and start IntelliJ again.
 
--- (OSX) Help! I have 2Gb of memory assigned to IntelliJ and I still run out of memory on HaskellParser2.java.
+**(OSX) Help! I have 2Gb of memory assigned to IntelliJ and I still run out of memory on HaskellParser2.java.**
 
 Use Java 1.6 for running IntelliJ.
 
--- Failed to download 'https://github.com/JetBrains/intellij-community/raw/master/tools/lexer/jflex-1.4/lib/JFlex.jar': handshake alert: unrecognized_name
+**Failed to download 'https://github.com/JetBrains/intellij-community/raw/master/tools/lexer/jflex-1.4/lib/JFlex.jar': handshake alert: unrecognized_name**
 
 Add `-Djsse.enableSNIExtension=false` to your `idea.vmoptions` or `idea.exe.vmoptions` file in the IntelliJ directory.
 
--- [Deprecated] Grammar-Kit does not update the flex file/Grammar-kit generates a 0 byte flex file. 
+**[Deprecated] Grammar-Kit does not update the flex file/Grammar-kit generates a 0 byte flex file.**
 
 We do not use Grammar-Kit for generating the lexer any longer, but keeping the information here for reference. 
 
 Workaround: restart IntelliJ and generate the flex file right away.
 
--- Help! All my top level menus except **IntelliJ IDEA** disappeared!
+**Help! All my top level menus except *IntelliJ IDEA* disappeared!**
 
 Update to the latest Java 6 SDK.
 
 Temporary workaround: switch to another desktop and select some application there (Safari works for me). Switch back to the IntelliJ desktop. If that does not work you can try to change to having a Java file active for editing while doing the switching.
 
--- Help! My file-tree view in the project panel got stuck!
+**Help! My file-tree view in the project panel got stuck!**
 
 Update to the latest Java 6 SDK. Temporary workaround: restart IntelliJ. 

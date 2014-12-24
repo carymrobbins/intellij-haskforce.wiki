@@ -58,12 +58,6 @@ Testing
 
 The lexer and parser has some tests in the test suite that will react to changes. 
 
-IntelliJ Documentation
---- 
-
-* [Developing Custom Language Plugins for IntelliJ IDEA](https://confluence.jetbrains.com/display/IDEADEV/Developing+Custom+Language+Plugins+for+IntelliJ+IDEA)
-* [Plugin Development FAQ](https://confluence.jetbrains.com/display/IDEADEV/Plugin+Development+FAQ)
-
 IntelliJ Issues
 ---
 

@@ -37,13 +37,13 @@ HaskForce can integrate with tools such as HLint and Stylish-Haskell.  These can
 
 ## Jump to Declaration
 
-Currently you can jump to the declaration of any function which has an explicit type signature.  Functions without type signatures, data/newtype declarations, etc. are not supported yet but should be soon.
+Currently you can jump to the declaration of any top-level function or data/newtype declaration.  There are some complex cases where this doesn't work perfectly (e.g. complicated, nested imports) but for most use cases it works well.  Jumping to local definitions is currently under development.
 
 ## Autocompletion
 
 HaskForce currently implements the following autocompletion features -
 
-* **Reference completion** - This completion is based on the references captured from the functions you have defined with explicit type signatures.  This works mostly in conjunction with the *Jump to Declaration* section above.
+* **Reference completion** - This completion is based on the references captured from the functions you have defined at the top-level, along with data/newtype declarations.  This works mostly in conjunction with the *Jump to Declaration* section above.
 
 * **GHC-Mod completion** - This completion is more complex and gets you many more features.  It does require you to set the paths to ghc-mod and optionally ghc-modi in your external tool settings.  With GHC-Mod you get completion of -
     - Language extensions in `LANGUAGE` pragmas.
@@ -51,9 +51,9 @@ HaskForce currently implements the following autocompletion features -
     - Module names in imports.
 
 * **GHC-Modi completion** - Same as above, except you get -
-    - Name import completion - `import Data.ByteString (rea->readFile)`
-    - Qualified name completion - `Data.ByteString.rea->readFile`
-    - Prelude and imported name completion - `foo = getL->getLine`
+    - Name import completion - `import Data.ByteString (rea` `readFile)`
+    - Qualified name completion - `Data.ByteString.rea` `readFile`
+    - Prelude and imported name completion - `foo = getL` `getLine`
 
 Note that retrieving completion information can be expensive so it is cached frequently.  If you find that your completion cache needs to be updated, you can use **Code > Haskell Completion Cache Reload**.  This is currently mapped to Ctrl+Shift+Space (Command+Shift+Space on OSX).
 

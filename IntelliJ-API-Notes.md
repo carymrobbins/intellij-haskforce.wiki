@@ -10,6 +10,7 @@ If you are having a hard time figuring out how to do something, be sure you've l
 * [Plugin Development FAQ](https://confluence.jetbrains.com/display/IDEADEV/Plugin+Development+FAQ)
 * [Development of a plug-in of IntelliJ IDEA](http://sysmagazine.com/posts/187106/)
   * (Note that this is a 7-part series, scroll to the bottom to navigate between sections.)
+* [IntelliJ IDEA User Interface Components](https://confluence.jetbrains.com/display/IDEADEV/IntelliJ+IDEA+User+Interface+Components)
 
 ##Examples
 

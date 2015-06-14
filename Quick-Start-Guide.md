@@ -33,7 +33,11 @@ Create a new project and set the project location to the root of your existing p
 
 ## Configuring external tools
 
-HaskForce can integrate with tools such as HLint and Stylish-Haskell.  These can be configured from **Project Preferences > Haskell Tools**.  The **Auto Find** button will attempt to find this executable for you.  These are configured on a per-project basis.  You can set the defaults for all projects using **File > Other Settings > Default Settings**.
+HaskForce can integrate with tools such as [HLint](https://github.com/ndmitchell/hlint), [Stylish-Haskell](https://github.com/jaspervdj/stylish-haskell) and [ghc-mod](https://github.com/kazu-yamamoto/ghc-mod). Install the tools you wish to use:
+
+    cabal install hlint stylish-haskell ghc-mod
+
+And then configure them from **Project Preferences > Haskell Tools**.  The **Auto Find** button will attempt to find this executable for you.  These are configured on a per-project basis.  You can set the defaults for all projects using **File > Other Settings > Default Settings**.
 
 ## Jump to Declaration
 

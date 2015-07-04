@@ -14,22 +14,26 @@ You can install the plugin using the JetBrains plugin repository -
 Alternatively, you can download the latest zip archive from the [releases page](https://github.com/carymrobbins/intellij-haskforce/releases) and install it from -
 * **Preferences > Plugins > Install plugin from disk**.
 
-
-
-
-
 Note that pre-releases are non-production builds.  If you encounter any issues please report them in our [issues tracker](https://github.com/carymrobbins/intellij-haskforce/issues).
 
 ## Creating a new project
 
 1. Choose **New Project**, select the **Haskell** option, then click **Next**.
-1. Enter the project name and location.
-1. Set the Project SDK.  This should be the path to your GHC installation.  The IDE will attempt to guess your GHC directory.  Once you are in that directory, click **Choose**.
-1. Click Finish.
+1. Select your GHC SDK or create a new one by clicking **Configure**.  HaskForce will attempt to find your GHC installation automatically, but if it does not, point to the installation directory, which should have a **bin**, **lib**, and/or **share** directory.
+1. Configure the paths to your compiler tools.  You can use **Set as default** so that HaskForce will remember your preferences for future projects.
+1. Configure the Cabal package.  HaskForce will use Cabal to initialize the package for you, creating a Cabal file.  If you'd prefer to omit this, simply uncheck **Initialize Cabal package** at the top of the dialog.
+1. Enter the project name and location and click Finish.
 
 ## Creating a project from existing sources
 
-Create a new project and set the project location to the root of your existing project.
+1. Create a new project using the steps from above and set the project location to the root of your existing project.  Be sure to uncheck **Initialize Cabal package** if your project already has a Cabal file.
+1. Use **Tools > Discover Cabal packages** if you have any sub-projects.  This will find existing Cabal files in your project and allow you to choose which ones you would like to import.
+
+## Creating Cabal packages
+
+1. Choose **Tools > Add Cabal Package**.
+1. Fill out the info for your new Cabal package.
+1. Upon clicking **OK**, HaskForce will initialize the Cabal package and create a Cabal file for you.
 
 ## Configuring external tools
 
@@ -63,7 +67,9 @@ Note that retrieving completion information can be expensive so it is cached fre
 
 ## Error checking
 
-Error checking is supplied with ghc-mod or ghc-modi.  Error reporting turnaround time can be nearly 4 times faster with ghc-modi, so in most cases that is probably the best route.   Please note that the ghc-mod tools currently do not support multiple cabal components for a single project very well.  Solutions to this are actively being developed.  However, test suite components can be enabled simply by reconfiguring with tests enabled (this can be done via **Preferences > Compiler > Haskell Compiler > Enable Tests** and a rebuild or manually on the command line with `cabal configure --enable-tests`).
+Error checking is supplied with ghc-mod or ghc-modi.  Error reporting turnaround time can be nearly 4 times faster with ghc-modi, so in most cases that is probably the best route.  If IntelliJ is slow to respond at times, you may want to lower ghc-modi's **Timeout** in the **Haskell Tools** settings.
+
+Please note that the ghc-mod tools currently have experimental support for multiple cabal components.  If you have trouble with error checking in test suites, they can be Test suite components can be enabled simply by reconfiguring with tests enabled (this can be done via **Preferences > Compiler > Haskell Compiler > Enable Tests** and a rebuild or manually on the command line with `cabal configure --enable-tests`).
 
 ## Building your application
 

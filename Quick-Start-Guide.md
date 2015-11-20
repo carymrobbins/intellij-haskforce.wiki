@@ -1,7 +1,7 @@
 ## Dependencies
 
 * **IntelliJ IDEA >= 13.1.5** - See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki to understand why.
-* **Cabal >= 1.18** - While the IDE will function without Cabal 1.18, you will not be able to use run configurations without it.
+* **Stack** or **Cabal >= 1.18**
 
 ## Installing the plugin
 
@@ -19,17 +19,26 @@ Note that pre-releases are non-production builds.  If you encounter any issues p
 ## Creating a new project
 
 1. Choose **New Project**, select the **Haskell** option, then click **Next**.
-1. Select your GHC SDK or create a new one by clicking **Configure**.  HaskForce will attempt to find your GHC installation automatically, but if it does not, point to the installation directory, which should have a **bin**, **lib**, and/or **share** directory.
-1. Configure the paths to your compiler tools.  You can use **Set as default** so that HaskForce will remember your preferences for future projects.
-1. Configure the Cabal package.  HaskForce will use Cabal to initialize the package for you, creating a Cabal file.  If you'd prefer to omit this, simply uncheck **Initialize Cabal package** at the top of the dialog.
+1. Choose your build tool.  You are given the choice of using Stack or Cabal.  HaskForce will attempt to find these for you, but you may need to set the paths to the executables.
+1. Configure the Cabal package.  HaskForce will generate a `.cabal` file and `Setup.hs` file for you.  If you would rather do this manually, you can uncheck **Initialize Cabal package**.
 1. Enter the project name and location and click Finish.
 
-## Creating a project from existing sources
+## Importing an existing Stack project
+
+1. Either choose **Import Project** from the splash screen or go to **File > New > Project from Existing Sources...**
+1. Locate and select the root directory of your project and click **OK**.
+1. Choose **Stack** as your external model.
+1. Ensure that the paths to `stack` and your project's `stack.yaml` are correct and click **Next**.
+1. Select the projects that you want HaskForce to manage and click **Finish**.
+
+## Importing an existing Cabal project
 
 1. Create a new project using the steps from above and set the project location to the root of your existing project.  Be sure to uncheck **Initialize Cabal package** if your project already has a Cabal file.
 1. Use **Tools > Discover Cabal packages** if you have any sub-projects.  This will find existing Cabal files in your project and allow you to choose which ones you would like to import.
 
 ## Creating Cabal packages
+
+**Note: This is not supported for Stack projects.  Use `stack` on the command line instead.**
 
 1. Choose **Tools > Add Cabal Package**.
 1. Fill out the info for your new Cabal package.
@@ -42,6 +51,10 @@ HaskForce can integrate with tools such as [HLint](https://github.com/ndmitchell
     cabal install hlint stylish-haskell ghc-mod
 
 And then configure them from **Project Preferences > Haskell Tools**.  The **Auto Find** button will attempt to find this executable for you.  These are configured on a per-project basis.  You can set the defaults for all projects using **File > Other Settings > Default Settings**.
+
+### ghc-mod legacy-interactive
+
+Note that for ghc-mod >= 5.4, ghc-modi has been deprecated.  HaskForce will automatically configure it as `ghc-mod legacy-interactive` when applying the settings, but if you are upgrading you may need to do this yourself.
 
 ## Jump to Declaration
 
@@ -73,10 +86,12 @@ Please note that the ghc-mod tools currently have experimental support for multi
 
 ## Building your application
 
-In order to build your application you must be using a cabalized project.  If so, you can use **Build > Make Project**.
+There are two supported builders: Stack and Cabal.  Normally, your builder is configured when you create or import your project.  You can also configure it by going to **Build, Execution, Deployment > Compiler > Haskell Compiler** and choosing either **Build with Stack** or **Build with Cabal**.
 
-To customize your build, navigate to **Project Settings > Compiler > Haskell Compiler**.  From there you can set your preferences, such as disabling profiling, building in a sandbox, etc.  You can set the defaults for all projects using **File > Other Settings > Default Settings**.
+After building your application, errors should be reported in the **Messages** pane.  You can jump to the source locations of the errors by double clicking on the messages.
 
 ## Running your application
 
-HaskForce currently supports two run types: applications and test-suites.  You can find these via the **Edit Configurations** menu.  These are implemented using `cabal run` and `cabal test`, respectively.  Use the **Program Arguments** parameter to specify alternative run configurations from the cabal file or other command line arguments.
+**Note: Run configurations are not supported for `stack` at the moment.  This is for cabal projects only.**
+
+HaskForce currently supports two run types: `cabal run` and `cabal test`.  You can find these via the **Edit Configurations** menu.  Use the **Program Arguments** parameter to specify alternative run configurations from the cabal file or other command line arguments.

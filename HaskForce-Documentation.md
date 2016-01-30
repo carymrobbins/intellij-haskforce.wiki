@@ -88,3 +88,7 @@ Temporary workaround: switch to another desktop and select some application ther
 **Help! My file-tree view in the project panel got stuck!**
 
 Update to the latest Java 6 SDK. Temporary workaround: restart IntelliJ. 
+
+**Running the test suite produces java.lang.NoClassDefFoundError: io/netty/channel/EventLoopGroup**
+
+Check your IntelliJ build version and ensure that your IntelliJ SDK version matches as well as the idea community sources are checked out at that version.  You can follow the instructions in the [README](https://github.com/carymrobbins/intellij-haskforce/blob/master/README.md).

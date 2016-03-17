@@ -56,6 +56,12 @@ And then configure them from **Project Preferences > Haskell Tools**.  The **Aut
 
 Note that for ghc-mod >= 5.4, ghc-modi has been deprecated.  HaskForce will automatically configure it as `ghc-mod legacy-interactive` when applying the settings, but if you are upgrading you may need to do this yourself.
 
+### Haskell Tools Console
+
+You can use the Haskell Tools Console to view the commands sent to and the output and/or errors received from your external tools like hlint, ghc-mod, and ghc-modi (which includes ghc-mod legacy-interactive).  This is useful when debugging issues with your external tools' configuration or integration with HaskForce.
+
+You can view the console by hovering over (or clicking) the tool pane icon in the bottom-left corner of the IDE, then choosing **Haskell Tools Console**.
+
 ## Jump to Declaration
 
 Currently you can jump to the declaration of any top-level function or data/newtype declaration.  There are some complex cases where this doesn't work perfectly (e.g. complicated, nested imports) but for most use cases it works well.  Jumping to local definitions is currently under development.

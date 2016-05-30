@@ -36,6 +36,10 @@ Note that pre-releases are non-production builds.  If you encounter any issues p
 1. Create a new project using the steps from above and set the project location to the root of your existing project.  Be sure to uncheck **Initialize Cabal package** if your project already has a Cabal file.
 1. Use **Tools > Discover Cabal packages** if you have any sub-projects.  This will find existing Cabal files in your project and allow you to choose which ones you would like to import.
 
+## Haskell SDK
+
+IntelliJ projects generally require an SDK to be configured, and HaskForce is no exception.  However, because Haskell revolves more around tooling as opposed to a particular installation of the language, the plugin will auto-create a standard **Haskell SDK** for you.  Note that any path specified for a Haskell SDK is accepted since the location of GHC, Stack, etc. will be determined by your compiler and tool configurations.  SDK existence is simply required to specify the project type as Haskell and enable certain IDE features, such as building.
+
 ## Creating Cabal packages
 
 **Note: This is not supported for Stack projects.  Use `stack` on the command line instead.**

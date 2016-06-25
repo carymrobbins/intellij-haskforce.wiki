@@ -70,6 +70,18 @@ You can view the console by hovering over (or clicking) the tool pane icon in th
 
 Currently you can jump to the declaration of any top-level function or data/newtype declaration.  There are some complex cases where this doesn't work perfectly (e.g. complicated, nested imports) but for most use cases it works well.  Jumping to local definitions is currently under development.
 
+## Jump to Library Sources
+
+One possible approach is to create a `lib/` directory in your project, followed by `stack unpack`. For example, if you wish to be able to navigate to source of [Scotty](https://hackage.haskell.org/package/scotty):
+```
+$ mkdir lib
+$ cd lib
+$ stack unpack scotty
+```
+
+Now you should be able to navigate to declaration/source using `goto declaration`, i.e:
+[usage](http://imgur.com/Q7m8xJZ)
+
 ## Autocompletion
 
 HaskForce currently implements the following autocompletion features -

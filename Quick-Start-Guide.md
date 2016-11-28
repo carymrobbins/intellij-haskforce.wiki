@@ -1,6 +1,6 @@
 ## Dependencies
 
-* **IntelliJ IDEA >= 13.1.5** - See the [Dependencies](https://github.com/carymrobbins/intellij-haskforce/wiki/Dependencies) section of the wiki to understand why.
+* **IntelliJ IDEA Community Edition or Ultimate >= 13.1.5**
 * **Stack** or **Cabal >= 1.18**
 
 ## Installing the plugin

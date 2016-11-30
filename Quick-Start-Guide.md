@@ -106,6 +106,22 @@ Error checking is supplied with ghc-mod or ghc-modi.  Error reporting turnaround
 
 Please note that the ghc-mod tools currently have experimental support for multiple cabal components.  If you have trouble with error checking in test suites, they can be Test suite components can be enabled simply by reconfiguring with tests enabled (this can be done via **Preferences > Compiler > Haskell Compiler > Enable Tests** and a rebuild or manually on the command line with `cabal configure --enable-tests`).
 
+## Automatically add type signatures
+
+HaskForce relies on ghc-mod to tell give it warnings about missing top-level signatures to provide you the suggestions to add them. If you have ghc-mod configured and you are not getting suggestions to automatically
+add type signatures, you may need to supply the `-fwarn-missing-signatures` flag to GHC. This can be done
+in a few different ways -
+
+1. Added `ghc-options: -fwarn-missing-signatures` to your Cabal file. This is probably the most desirable
+approach.
+
+2. Using a `{-# OPTIONS_GHC -fwarn-missing-signatures #-}` pragma at the top of the Haskell source file.
+This is probably mostly useful for debugging the issue or just getting the warning in specific files.
+
+3. Adding `-g -fwarn-missing-signatures` to the flags list when configuring ghc-mod and ghc-modi
+in the Haskell Tools settings. This might be an option for you if, for whatever reason, you can't or
+shouldn't change the `ghc-options` in the Cabal file.
+
 ## Building your application
 
 There are two supported builders: Stack and Cabal.  Normally, your builder is configured when you create or import your project.  You can also configure it by going to **Build, Execution, Deployment > Compiler > Haskell Compiler** and choosing either **Build with Stack** or **Build with Cabal**.
